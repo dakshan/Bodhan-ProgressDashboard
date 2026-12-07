@@ -1,0 +1,230 @@
+{
+ "deck": "Bodhan_AI_CoE_26_Nov_2026",
+ "updatedAsOf": "2026-11-26",
+ "goals": [
+  {
+   "id": "teachers",
+   "value": "1M+",
+   "label": "Teachers trained",
+   "detail": "Cumulative Train-the-Trainer target via the AI Literacy program"
+  },
+  {
+   "id": "tutor",
+   "value": "0.5M",
+   "label": "Tutor bot students",
+   "detail": "Target student reach by Q4 (Jan–Mar '27)"
+  },
+  {
+   "id": "fln",
+   "value": "1M",
+   "label": "FLN students",
+   "detail": "Foundational Literacy & Numeracy target student reach by Q4"
+  },
+  {
+   "id": "states",
+   "value": "9",
+   "label": "States targeted",
+   "detail": "Rollout across states for all product lines"
+  }
+ ],
+ "initiatives": [
+  {
+   "id": "dpi",
+   "name": "DPI (EduAI stack)",
+   "milestone": "Lighthouse partners on 3–4 services; platform scalable & reliable",
+   "due": "2027-02",
+   "dueLabel": "Feb 2027",
+   "goals": [
+    "teachers",
+    "tutor",
+    "fln",
+    "states"
+   ],
+   "how": "Shared services every product runs on, so all four goals scale on one reliable platform."
+  },
+  {
+   "id": "tutorbot",
+   "name": "Tutor Bot (Andhra Pradesh)",
+   "milestone": "14 lakh students, grades 9–12, all schools. Personalisation, learner record, reporting, VSK.",
+   "due": "2027-06",
+   "dueLabel": "June 2027",
+   "goals": [
+    "tutor"
+   ],
+   "how": "Reaching every grade 9–12 student in Andhra Pradesh would on its own pass the 0.5M student goal."
+  },
+  {
+   "id": "classrooms",
+   "name": "Bodhan Classrooms",
+   "milestone": "Product Rollout to States with integrated TAB, STB and other features",
+   "due": "2027-02",
+   "dueLabel": "Feb 2027",
+   "goals": [
+    "tutor",
+    "states"
+   ],
+   "how": "Brings the tutor and teaching assistant to states as one product, adding students and new states."
+  },
+  {
+   "id": "yuvamitra",
+   "name": "YuvaMitra",
+   "milestone": "Analyse the existing app to identify gaps that prevent full public availability. Publish Product Roadmap.",
+   "due": "2027-02",
+   "dueLabel": "Feb 2027",
+   "goals": [
+    "tutor",
+    "states"
+   ],
+   "how": "Readies the app for public release, opening a new route to students and states."
+  },
+  {
+   "id": "research",
+   "name": "Research",
+   "milestone": "CVPR OCR paper introducing handwritten and printed benchmarks. ICASSP: Prosody evaluation paper. Interspeech 2027: ASR Short Utterance benchmark.",
+   "due": "2027-02",
+   "dueLabel": "Feb 2027",
+   "goals": [
+    "teachers",
+    "tutor",
+    "fln",
+    "states"
+   ],
+   "how": "Open benchmarks and better Indian-language models improve every product behind the goals."
+  }
+ ],
+ "aiLiteracy": {
+  "headline": "~40K of the 100K December target is in plan",
+  "kpis": [
+   {
+    "value": "100K",
+    "label": "Teachers targeted",
+    "note": "By Dec 31 · ~30K more in pipeline"
+   },
+   {
+    "value": "Live",
+    "label": "DIKSHA courses live in 12 Languages"
+   },
+   {
+    "value": "~40K",
+    "label": "In the rollout plan"
+   }
+  ],
+  "items": [
+   {
+    "title": "State cascades",
+    "body": "Assam (~20K) and Chhattisgarh (~16K) lead; TN pilot across the state"
+   },
+   {
+    "title": "LLF",
+    "body": "Committed to support training in Assam, Chhattisgarh, West Bengal, Tamil Nadu, etc."
+   },
+   {
+    "title": "New partners",
+    "body": "KVS, NVS, and Armed Forces Schools (Air Force and Navy) in discussion."
+   },
+   {
+    "title": "Languages",
+    "body": "12 Languages Courses already available on DIKSHA. Courses in remaining 10 languages scheduled for upload in Diksha"
+   },
+   {
+    "title": "Certifications",
+    "body": "12,900+ certificates issued on DIKSHA as of Nov 26th"
+   }
+  ],
+  "certificatesInDeck": "12,900"
+ },
+ "states": [
+  {
+   "code": "AP",
+   "name": "Andhra Pradesh",
+   "stage": "rollout",
+   "stageLabel": "Rolling out"
+  },
+  {
+   "code": "AS",
+   "name": "Assam",
+   "stage": "rollout",
+   "stageLabel": "Rolling out"
+  },
+  {
+   "code": "CG",
+   "name": "Chhattisgarh",
+   "stage": "rollout",
+   "stageLabel": "Rolling out"
+  },
+  {
+   "code": "TN",
+   "name": "Tamil Nadu",
+   "stage": "pilot",
+   "stageLabel": "Pilot planned"
+  },
+  {
+   "code": "MH",
+   "name": "Maharashtra",
+   "stage": "approved",
+   "stageLabel": "Approved"
+  },
+  {
+   "code": "RJ",
+   "name": "Rajasthan",
+   "stage": "mou",
+   "stageLabel": "MoU in progress"
+  },
+  {
+   "code": "BH",
+   "name": "Bihar",
+   "stage": "proposal",
+   "stageLabel": "Proposal shared"
+  },
+  {
+   "code": "GJ",
+   "name": "Gujarat",
+   "stage": "proposal",
+   "stageLabel": "Proposal shared"
+  },
+  {
+   "code": "GO",
+   "name": "Goa",
+   "stage": "talks",
+   "stageLabel": "In talks"
+  },
+  {
+   "code": "OD",
+   "name": "Odisha",
+   "stage": "talks",
+   "stageLabel": "In talks"
+  },
+  {
+   "code": "WB",
+   "name": "West Bengal",
+   "stage": "talks",
+   "stageLabel": "In talks"
+  }
+ ],
+ "tutorBot": {
+  "items": [
+   {
+    "title": "Complete prod deployment and enable the AI Tutor bot tile from LEAP app",
+    "goal": "Pilot Launch of AP Tutor Bot in 175 schools kicked off  on 26th Oct 2026",
+    "status": "Currently program expanded to 520 schools"
+   }
+  ]
+ },
+ "classrooms": {
+  "headline": "Classroom mobile version targeted for Dec 15",
+  "items": [
+   {
+    "title": "Working version",
+    "body": "A working wired up Bodhan Classroom on mobile with basic workflows"
+   },
+   {
+    "title": "Content",
+    "body": "Class 9 maths knowledge graph built; teacher-insight evaluations under way."
+   },
+   {
+    "title": "Platform",
+    "body": "Identify Classroom services to moves onto the Bharat EduAI Stack."
+   }
+  ]
+ }
+}
