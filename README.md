@@ -20,3 +20,12 @@ of source gets its own file in `sources/`.
 
 ## Running locally
 `GRAFANA_TOKEN=... node scripts/snapshot.mjs` (add `--backfill 26` for history, `--only <metric-id>` for one metric).
+
+## Notes on the Grafana numbers
+- The bots' numbers come from Loki (`viewer-logs`), from the `turn_record` log line, the same way the Grafana panels count
+  them, over the 7 days to each Friday, production only.
+- Loki keeps **31 days**, so a backfill can only reach Fridays up to about 24 days back. Fridays before that are left empty;
+  the trend grows by one point every week from now on.
+- The Teaching Assistant cards show "Coming soon" for now (no `read`). It logs as `vihaan-agent`. The Grafana dashboard `ta-exec-overview` still asks for
+  `teachers-assistant-agent`, which has sent nothing in the last 30 days (checked 2026-12-07).
+- `node scripts/list-panels.mjs` prints every panel's query on the two dashboards, to copy new metrics from.

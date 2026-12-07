@@ -26,6 +26,7 @@ try { store = JSON.parse(await readFile(FILE, 'utf8')); } catch { store = { metr
 let failed = 0;
 for (const p of programmes) for (const m of p.metrics) {
   if (only && m.id !== only) continue;
+  if (!m.read) { console.log(`--   ${m.id}: coming soon, not read`); continue; }
   try {
     const points = await m.read(dates);
     const series = Object.fromEntries((store.metrics[m.id] || []).map((x) => [x.date, x]));
@@ -37,5 +38,5 @@ for (const p of programmes) for (const m of p.metrics) {
 store.programmes = programmes.map(({ metrics, ...p }) => ({ ...p, metrics: metrics.map(({ read, ...m }) => m) }));
 store.updated = new Date().toISOString();
 store.latestFriday = friday;
-await writeFile(FILE, JSON.stringify(store, null, 1) + '\n');
+if (!args.includes('--dry-run')) await writeFile(FILE, JSON.stringify(store, null, 1) + '\n');
 process.exit(failed ? 1 : 0);
