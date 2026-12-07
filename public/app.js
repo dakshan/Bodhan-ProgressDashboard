@@ -1,6 +1,7 @@
-// Renders data/snapshots.json (copied to public/snapshots.json by the Friday job): one tile per metric with the latest
-// Friday value, the change since the previous Friday, and a 12-Friday trend line.
+// Renders snapshots.json (written by the Friday job): one card per metric with the latest Friday value, the change since
+// the previous Friday, and a weekly trend line. The programme's headline metric (hero: true) gets the navy hero card.
 (async function () {
+  const NS = 'http://www.w3.org/2000/svg';
   const $ = (tag, attrs = {}, kids = []) => {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) k === 'text' ? (n.textContent = v) : n.setAttribute(k, v);
@@ -11,67 +12,109 @@
   const shortDay = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
   const fmt = (v, f) => f === 'int' ? Math.round(v).toLocaleString('en-IN')
     : v.toLocaleString('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const ICONS = {
+    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',
+    spark: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  };
+  const icon = (name) => {
+    const s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor');
+    s.setAttribute('stroke-width', '1.7'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round');
+    s.setAttribute('aria-hidden', 'true'); s.innerHTML = ICONS[name] || ICONS.spark; return s;
+  };
 
   let data;
   try { data = await (await fetch('snapshots.json', { cache: 'no-cache' })).json(); }
-  catch { document.getElementById('asof').textContent = 'Numbers are not available right now.'; return; }
+  catch { document.getElementById('asof').textContent = 'Numbers are not available right now'; return; }
+  document.getElementById('asof').textContent = data.latestFriday ? `Latest: Friday ${day(data.latestFriday)}` : 'No snapshot yet';
 
-  document.getElementById('asof').textContent = data.latestFriday ? `Latest snapshot: Friday ${day(data.latestFriday)}` : '';
   const root = document.getElementById('programmes');
-
+  let uid = 0;
   for (const p of data.programmes || []) {
     const grid = $('div', { class: 'grid' });
-    root.append($('h2', { text: p.name }), $('p', { class: 'blurb', text: p.blurb }), grid);
-    for (const m of p.metrics) grid.append(tile(m, (data.metrics[m.id] || []).slice(-12)));
+    root.append($('section', { class: 'programme', 'aria-label': p.name }, [
+      $('div', { class: 'programme-head' }, [$('div', { class: 'icon' }, icon(p.icon)),
+        $('div', {}, [$('h2', { text: p.name }), $('p', { class: 'blurb', text: p.blurb })])]),
+      grid]));
+    for (const m of p.metrics) grid.append(card(m, data.metrics[m.id] || []));
   }
 
-  function tile(m, s) {
-    const t = $('div', { class: 'tile' }, [$('div', { class: 'label', text: m.label })]);
-    if (!s.length) { t.append($('div', { class: 'pending', text: 'Coming soon' }), $('div', { class: 'explain', text: m.explain })); return t; }
+  function card(m, all) {
+    if (m.comingSoon || !all.length) {
+      return $('article', { class: 'card soon' }, [$('div', { class: 'label', text: m.label }), $('div', { class: 'soon-value', text: '—' }),
+        $('span', { class: 'soon-badge', text: 'Coming soon' }), $('p', { class: 'explain', text: m.explain })]);
+    }
+    const s = all.slice(m.hero ? -26 : -12);
     const last = s[s.length - 1], prev = s[s.length - 2];
-    t.append($('div', { class: 'value', text: fmt(last.value, m.format) }));
-    if (prev && prev.value) {
-      const pct = (last.value - prev.value) / Math.abs(prev.value) * 100;
-      const dir = Math.abs(pct) < 0.05 ? 'flat' : pct > 0 ? 'up' : 'down';
-      const arrow = dir === 'up' ? '▲' : dir === 'down' ? '▼' : '■';
-      const word = dir === 'up' ? 'up' : dir === 'down' ? 'down' : 'no change';
-      t.append($('div', { class: `delta ${dir}` }, [
-        $('span', { class: 'arrow', 'aria-hidden': 'true', text: arrow + ' ' }),
-        $('span', { class: 'pct', text: dir === 'flat' ? 'No change' : `${pct > 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}%` }),
-        $('span', { class: 'ref', text: ` vs Fri ${shortDay(prev.date)} (${fmt(prev.value, m.format)})` }),
-        $('span', { class: 'sr', style: 'position:absolute;left:-9999px', text: ` ${word}` }),
-      ]));
-    } else t.append($('div', { class: 'delta ref', text: `As of Fri ${shortDay(last.date)}` }));
-    if (s.length > 1) t.append(spark(m, s, t));
-    t.append($('div', { class: 'explain', text: m.explain }));
-    t.append($('details', {}, [$('summary', { text: 'Weekly numbers' }),
+    const c = $('article', { class: 'card' + (m.hero ? ' hero' : '') });
+    const head = [$('div', { class: 'label', text: m.label }), $('div', { class: 'value', text: fmt(last.value, m.format) }), deltaRow(m, last, prev)];
+    if (m.hero && m.goal) {
+      const pct = Math.min(100, last.value / m.goal * 100);
+      head.push($('div', { class: 'goal' }, [
+        $('div', { class: 'goal-text' }, [$('span', { text: `Goal: ${m.goalLabel}` }), $('strong', { text: `${pct.toFixed(1)}% there` })]),
+        $('div', { class: 'meter', role: 'img', 'aria-label': `${pct.toFixed(1)}% of the goal` }, $('span', { style: `width:${Math.max(pct, 1)}%` }))]));
+    }
+    if (m.hero) {
+      c.append($('div', {}, head), s.length > 1 ? $('div', { class: 'hero-chart' }, [spark(m, s, c), axis(s)]) : null);
+    } else {
+      c.append(...head);
+      if (s.length > 1) c.append(spark(m, s, c), axis(s));
+    }
+    c.append($('p', { class: 'explain', text: m.explain }));
+    c.append($('details', {}, [$('summary', { text: 'Weekly numbers' }),
       $('table', {}, s.slice().reverse().map((x) => $('tr', {}, [$('td', { text: `Fri ${day(x.date)}` }), $('td', { text: fmt(x.value, m.format) })])))]));
-    return t;
+    return c;
   }
 
-  function spark(m, s, tileEl) {
-    const W = 220, H = 48, pad = 5, NS = 'http://www.w3.org/2000/svg';
+  function deltaRow(m, last, prev) {
+    if (!prev || !prev.value) return $('div', { class: 'delta-row' }, $('span', { class: 'ref', text: `As of Fri ${shortDay(last.date)} · first week recorded` }));
+    const pct = (last.value - prev.value) / Math.abs(prev.value) * 100;
+    const dir = Math.abs(pct) < 0.05 ? 'flat' : pct > 0 ? 'up' : 'down';
+    const txt = dir === 'flat' ? '■ No change' : `${dir === 'up' ? '▲' : '▼'} ${Math.abs(pct).toFixed(1)}%`;
+    return $('div', { class: 'delta-row' }, [
+      $('span', { class: `pill ${dir}` }, [$('span', { text: txt }), $('span', { class: 'sr', text: dir === 'up' ? ' up' : dir === 'down' ? ' down' : '' })]),
+      $('span', { class: 'ref', text: `vs Fri ${shortDay(prev.date)} (${fmt(prev.value, m.format)})` })]);
+  }
+
+  function axis(s) { return $('div', { class: 'axis', 'aria-hidden': 'true' }, [$('span', { text: `Fri ${shortDay(s[0].date)}` }), $('span', { text: `Fri ${shortDay(s[s.length - 1].date)}` })]); }
+
+  function spark(m, s, cardEl) {
+    const W = 300, H = m.hero ? 120 : 64, pad = 6, id = `sparkFill${uid++}`;
     const vs = s.map((x) => x.value), lo = Math.min(...vs), hi = Math.max(...vs), span = hi - lo || 1;
     const x = (i) => pad + i * (W - 2 * pad) / (s.length - 1), y = (v) => H - pad - (v - lo) / span * (H - 2 * pad);
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'spark'); svg.setAttribute('preserveAspectRatio', 'none');
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', `${m.label}, last ${s.length} Fridays: ` + s.map((p) => `${shortDay(p.date)} ${fmt(p.value, m.format)}`).join('; '));
-    const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); svg.append(e); return e; };
-    el('polyline', { class: 'line', points: s.map((p, i) => `${x(i)},${y(p.value)}`).join(' '), 'vector-effect': 'non-scaling-stroke' });
-    el('circle', { class: 'last', cx: x(s.length - 1), cy: y(vs[vs.length - 1]), r: 4 });
-    const dot = el('circle', { class: 'hover-dot', r: 4, style: 'display:none' });
-    const tip = $('div', { class: 'tip' }); tileEl.append(tip);
+    svg.setAttribute('aria-label', `${m.label}, weekly: ` + s.map((p) => `${shortDay(p.date)} ${fmt(p.value, m.format)}`).join('; '));
+    const el = (n, a, parent = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); parent.append(e); return e; };
+    const defs = el('defs', {}), g = el('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el('stop', { offset: '0%', 'stop-color': 'currentColor', 'stop-opacity': m.hero ? .35 : .22 }, g);
+    el('stop', { offset: '100%', 'stop-color': 'currentColor', 'stop-opacity': 0 }, g);
+    svg.style.color = 'var(--primary)';
+    const pts = s.map((p, i) => `${x(i)},${y(p.value)}`);
+    el('path', { d: `M${pts.join('L')}L${x(s.length - 1)},${H}L${x(0)},${H}Z`, fill: `url(#${id})` });
+    el('polyline', { class: 'line', points: pts.join(' '), 'vector-effect': 'non-scaling-stroke' });
+    const vline = el('line', { class: 'hover-line', y1: 0, y2: H, 'vector-effect': 'non-scaling-stroke', style: 'display:none' });
+    const lastDot = el('circle', { class: 'last', cx: x(s.length - 1), cy: y(vs[vs.length - 1]), r: 4.5, 'vector-effect': 'non-scaling-stroke' });
+    const dot = el('circle', { class: 'hover-dot', r: 4.5, style: 'display:none' });
     el('rect', { class: 'hit', x: 0, y: 0, width: W, height: H });
+    const tip = $('div', { class: 'tip' }); cardEl.append(tip);
+    // keep the dots round although the SVG stretches horizontally
+    const fix = () => { const r = svg.getBoundingClientRect(); if (!r.width) return; const k = (r.height / H) / (r.width / W);
+      for (const d of [lastDot, dot]) if (d.getAttribute("cx") != null) d.setAttribute('transform', `translate(${d.getAttribute('cx')},${d.getAttribute('cy')}) scale(${k},1) translate(${-d.getAttribute('cx')},${-d.getAttribute('cy')})`); };
+    requestAnimationFrame(fix); window.addEventListener('resize', fix);
     svg.addEventListener('pointermove', (e) => {
-      const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(s.length - 1, Math.round(((e.clientX - r.left) / r.width * W - pad) / ((W - 2 * pad) / (s.length - 1)))));
-      dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(s[i].value)); dot.style.display = '';
-      const tr = tileEl.getBoundingClientRect();
-      tip.textContent = `Fri ${shortDay(s[i].date)}: ${fmt(s[i].value, m.format)}`;
-      tip.style.left = `${r.left - tr.left + x(i) / W * r.width}px`; tip.style.top = `${r.top - tr.top + y(s[i].value) / H * r.height - 8}px`;
+      const r = svg.getBoundingClientRect();
+      const i = Math.max(0, Math.min(s.length - 1, Math.round(((e.clientX - r.left) / r.width * W - pad) / ((W - 2 * pad) / (s.length - 1)))));
+      dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(s[i].value)); dot.style.display = ''; fix();
+      vline.setAttribute('x1', x(i)); vline.setAttribute('x2', x(i)); vline.style.display = '';
+      const cr = cardEl.getBoundingClientRect();
+      tip.textContent = `Fri ${shortDay(s[i].date)} · ${fmt(s[i].value, m.format)}`;
+      tip.style.left = `${r.left - cr.left + x(i) / W * r.width}px`; tip.style.top = `${r.top - cr.top + y(s[i].value) / H * r.height - 10}px`;
       tip.style.display = 'block';
     });
-    svg.addEventListener('pointerleave', () => { dot.style.display = 'none'; tip.style.display = 'none'; });
+    svg.addEventListener('pointerleave', () => { dot.style.display = 'none'; vline.style.display = 'none'; tip.style.display = 'none'; });
     return svg;
   }
 })();
