@@ -41,6 +41,9 @@
   }
 
   function card(m, all) {
+    // weeks before a programme started read 0; start the line at its first real week
+    const first = all.findIndex((x) => x.value !== 0);
+    all = first < 0 ? [] : all.slice(first);
     if (m.comingSoon || !all.length) {
       return $('article', { class: 'card soon' }, [$('div', { class: 'label', text: m.label }), $('div', { class: 'soon-value', text: '—' }),
         $('span', { class: 'soon-badge', text: 'Coming soon' }), $('p', { class: 'explain', text: m.explain })]);
