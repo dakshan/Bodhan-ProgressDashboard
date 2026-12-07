@@ -26,6 +26,6 @@ of source gets its own file in `sources/`.
   them, over the 7 days to each Friday, production only.
 - Loki keeps **31 days**, so a backfill can only reach Fridays up to about 24 days back. Fridays before that are left empty;
   the trend grows by one point every week from now on.
-- The Teaching Assistant logs as `vihaan-agent`. The Grafana dashboard `ta-exec-overview` still asks for
+- The Teaching Assistant cards show "Coming soon" for now (no `read`). It logs as `vihaan-agent`. The Grafana dashboard `ta-exec-overview` still asks for
   `teachers-assistant-agent`, which has sent nothing in the last 30 days (checked 2026-12-07).
 - `node scripts/list-panels.mjs` prints every panel's query on the two dashboards, to copy new metrics from.

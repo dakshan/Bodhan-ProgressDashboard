@@ -26,6 +26,7 @@ try { store = JSON.parse(await readFile(FILE, 'utf8')); } catch { store = { metr
 let failed = 0;
 for (const p of programmes) for (const m of p.metrics) {
   if (only && m.id !== only) continue;
+  if (!m.read) { console.log(`--   ${m.id}: coming soon, not read`); continue; }
   try {
     const points = await m.read(dates);
     const series = Object.fromEntries((store.metrics[m.id] || []).map((x) => [x.date, x]));
