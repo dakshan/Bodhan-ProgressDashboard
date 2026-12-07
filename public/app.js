@@ -59,10 +59,10 @@
         $('div', { class: 'meter', role: 'img', 'aria-label': `${pct.toFixed(1)}% of the goal` }, $('span', { style: `width:${Math.max(pct, 1)}%` }))]));
     }
     if (m.hero) {
-      c.append($('div', {}, head), s.length > 1 ? $('div', { class: 'hero-chart' }, [spark(m, s, c), axis(s)]) : null);
+      c.append($('div', {}, head), s.length > 1 ? $('div', { class: 'hero-chart' }, [spark(m, s, c), axis(m, s)]) : null);
     } else {
       c.append(...head);
-      if (s.length > 1) c.append(spark(m, s, c), axis(s));
+      if (s.length > 1) c.append(spark(m, s, c), axis(m, s));
     }
     c.append($('p', { class: 'explain', text: m.explain }));
     c.append($('details', {}, [$('summary', { text: 'Weekly numbers' }),
@@ -80,7 +80,18 @@
       $('span', { class: 'ref', text: `vs Fri ${shortDay(prev.date)} (${fmt(prev.value, m.format)})` })]);
   }
 
-  function axis(s) { return $('div', { class: 'axis', 'aria-hidden': 'true' }, [$('span', { text: `Fri ${shortDay(s[0].date)}` }), $('span', { text: `Fri ${shortDay(s[s.length - 1].date)}` })]); }
+  // Under each trend line: the first and latest value with their dates, and the change between them
+  function axis(m, s) {
+    const a = s[0], b = s[s.length - 1], d = b.value - a.value, pct = a.value ? d / Math.abs(a.value) * 100 : null;
+    const dir = Math.abs(d) < 1e-9 ? 'flat' : d > 0 ? 'up' : 'down';
+    const sign = dir === 'up' ? '+' : dir === 'down' ? '−' : '';
+    const end = (x, cls) => $('div', { class: `end ${cls}` }, [$('span', { class: 'end-val', text: fmt(x.value, m.format) }), $('span', { class: 'end-date', text: `Fri ${shortDay(x.date)}` })]);
+    return $('div', {}, [
+      $('div', { class: 'axis' }, [end(a, 'start'), end(b, 'now')]),
+      $('div', { class: 'since' }, [$('span', { text: `Since Fri ${shortDay(a.date)}: ` }),
+        $('strong', { class: dir, text: `${sign}${fmt(Math.abs(d), m.format)}${pct == null ? '' : ` (${sign}${Math.abs(pct) >= 100 ? Math.round(Math.abs(pct)).toLocaleString('en-IN') : Math.abs(pct).toFixed(1)}%)`}` }),
+        $('span', { class: 'weeks', text: ` over ${s.length - 1} week${s.length === 2 ? '' : 's'}` })])]);
+  }
 
   function spark(m, s, cardEl) {
     const W = 300, H = m.hero ? 120 : 64, pad = 6, id = `sparkFill${uid++}`;

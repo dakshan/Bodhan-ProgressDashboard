@@ -35,9 +35,13 @@ body { font: 400 15px/1.55 var(--font); color: var(--ink); background: var(--pag
 
 /* header */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.wordmark { font-size: 24px; font-weight: 400; letter-spacing: -0.03em; color: var(--heading); line-height: 1.1; }
-.wordmark .ai { color: var(--primary); font-weight: 300; margin-left: 2px; }
-.wordmark .dot { color: var(--brand); }
+/* Wordmark as on bodhan.ai: icon, "Bodhan" in ink, then "." and "AI" (extra light) in Bodhan orange */
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.brand-icon { height: 40px; width: auto; }
+@media (prefers-color-scheme: dark) { .brand-icon { filter: invert(1) hue-rotate(180deg); } }
+.wordmark { font-size: 24px; font-weight: 400; letter-spacing: -0.025em; color: var(--heading); line-height: 1; white-space: nowrap; }
+.wordmark .dot, .wordmark .ai { color: var(--brand); }
+.wordmark .ai { font-weight: 300; }
 .status { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
   background: var(--surface); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(15, 23, 42, .05); color: var(--ink-2); }
@@ -78,7 +82,16 @@ h1 { font-size: 40px; font-weight: 400; letter-spacing: -0.035em; line-height: 1
 .spark .hover-dot { fill: var(--heading); stroke: var(--surface); stroke-width: 2; }
 .spark .hover-line { stroke: var(--border-strong); stroke-width: 1; }
 .spark .hit { fill: transparent; cursor: crosshair; }
-.axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-top: 4px; }
+.axis { display: flex; justify-content: space-between; margin-top: 6px; }
+.end { display: flex; flex-direction: column; line-height: 1.25; }
+.end.now { align-items: flex-end; }
+.end-val { font-size: 13px; font-weight: 500; color: var(--heading); font-variant-numeric: tabular-nums; }
+.end.start .end-val { color: var(--ink-2); font-weight: 400; }
+.end-date { font-size: 11px; color: var(--muted); }
+.since { margin-top: 10px; font-size: 12.5px; color: var(--muted); padding: 7px 12px; border-radius: 10px; background: var(--surface-2); }
+.since strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.since strong.up { color: var(--good); } .since strong.down { color: var(--attn); } .since strong.flat { color: var(--same); }
+.card.hero .since { background: rgba(255, 255, 255, .06); }
 .tip { position: absolute; pointer-events: none; background: var(--heading); color: var(--surface); font-size: 12px; font-weight: 500;
   padding: 4px 10px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, -100%); display: none; z-index: 3; box-shadow: var(--shadow); }
 
