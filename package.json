@@ -1,0 +1,2 @@
+{ "name": "progress-dashboard", "private": true, "type": "module",
+  "scripts": { "snapshot": "node scripts/snapshot.mjs", "backfill": "node scripts/snapshot.mjs --backfill 26", "preview": "node scripts/preview.mjs" } }

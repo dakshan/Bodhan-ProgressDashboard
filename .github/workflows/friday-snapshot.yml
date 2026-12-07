@@ -1,0 +1,36 @@
+name: Friday snapshot
+on:
+  schedule:
+    - cron: '30 13 * * 5'   # Fridays 19:00 IST
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: 'Also fill this many earlier Fridays (0 = just this one)'
+        default: '0'
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Take snapshot
+        env:
+          GRAFANA_TOKEN: ${{ secrets.GRAFANA_TOKEN }}
+          GRAFANA_PROM_UID: ${{ vars.GRAFANA_PROM_UID }}
+        run: node scripts/snapshot.mjs --backfill "${{ inputs.backfill || 0 }}"
+        continue-on-error: true
+        id: snap
+      - name: Save
+        run: |
+          cp data/snapshots.json public/snapshots.json
+          git config user.name "progress-dashboard bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data public/snapshots.json
+          git diff --cached --quiet || git commit -m "Snapshot for $(date -u +%F)"
+          git push
+      - name: Report failures
+        if: steps.snap.outcome == 'failure'
+        run: exit 1

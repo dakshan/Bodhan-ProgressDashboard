@@ -1,0 +1,1 @@
+{ "outputDirectory": "public", "buildCommand": null, "headers": [{ "source": "/snapshots.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }] }
