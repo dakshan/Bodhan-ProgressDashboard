@@ -1,0 +1,14 @@
+name: Discover Grafana queries
+on:
+  push:
+    branches: [claude/discover-queries]
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/list-panels.mjs
+        env:
+          GRAFANA_TOKEN: ${{ secrets.GRAFANA_TOKEN }}
