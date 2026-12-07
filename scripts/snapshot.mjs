@@ -37,5 +37,5 @@ for (const p of programmes) for (const m of p.metrics) {
 store.programmes = programmes.map(({ metrics, ...p }) => ({ ...p, metrics: metrics.map(({ read, ...m }) => m) }));
 store.updated = new Date().toISOString();
 store.latestFriday = friday;
-await writeFile(FILE, JSON.stringify(store, null, 1) + '\n');
+if (!args.includes('--dry-run')) await writeFile(FILE, JSON.stringify(store, null, 1) + '\n');
 process.exit(failed ? 1 : 0);

@@ -1,19 +1,14 @@
 // The dashboard's metrics. To add one: add an entry here (and a source file in sources/ if it is a new kind of source).
 // Each `read(dates)` returns [{ date: 'YYYY-MM-DD', value: number|null }] for the Fridays asked for.
 import { certifiedTeachers } from './sources/supabase.mjs';
-import { promAt } from './sources/grafana.mjs';
+import { botMetrics } from './sources/grafana.mjs';
 
-// Grafana data source uid for the "viewer-prom" Mimir/Prometheus data source used by both dashboards.
-const PROM = process.env.GRAFANA_PROM_UID || 'viewer-prom';
-
-// TODO(queries): copy these from the panels of tutorbot-product-overview and ta-exec-overview once the token works.
-// Placeholders below are guesses and will fail until replaced.
-const Q = {
-  tutorActiveStudents: 'TODO_active_students_7d',
-  tutorQuestionsPerStudent: 'TODO_questions_per_student_7d',
-  tutorTurnsPerConversation: 'TODO_turns_per_conversation_7d',
-  taActiveTeachers: 'TODO_ta_active_teachers_7d',
-};
+// Same filters as the Grafana dashboards (tutorbot-product-overview and ta-exec-overview), production only.
+const tutor = botMetrics('{service_name="tutorbot-agent", deployment_environment="prod"}');
+const NOT_TEST = 'session_kind!~"dev-client|probe|demo-room.*|tutor_probe.*" | room!~"dev-client|probe|demo-room.*|tutor_probe.*"';
+// The assistant now logs as service "vihaan-agent". The Grafana dashboard ta-exec-overview still asks for
+// "teachers-assistant-agent", which has sent no logs in the last 30 days (checked 2026-12-07).
+const assistant = botMetrics('{service_name="vihaan-agent", deployment_environment="prod"}', NOT_TEST);
 
 export const programmes = [
   {
@@ -27,16 +22,18 @@ export const programmes = [
     id: 'tutor-bot', name: 'Student Tutor Bot',
     blurb: 'An AI tutor students can ask questions while they study.',
     metrics: [
-      { id: 'tutor-active-students', label: 'Active students', explain: 'Different students who used the tutor in the 7 days to Friday.', format: 'int', read: (d) => promAt(PROM, Q.tutorActiveStudents, d) },
-      { id: 'tutor-questions-per-student', label: 'Questions per student', explain: 'Average number of questions each active student asked in the week.', format: 'dec1', read: (d) => promAt(PROM, Q.tutorQuestionsPerStudent, d) },
-      { id: 'tutor-turns-per-conversation', label: 'Turns per conversation', explain: 'Average back-and-forth exchanges in one conversation with the tutor.', format: 'dec1', read: (d) => promAt(PROM, Q.tutorTurnsPerConversation, d) },
+      { id: 'tutor-active-students', label: 'Active students', explain: 'Different students who asked the tutor at least one question in the 7 days to Friday.', format: 'int', read: tutor.activeUsers },
+      { id: 'tutor-questions-per-student', label: 'Questions per student', explain: 'Questions asked in the 7 days to Friday, divided by the students who asked them.', format: 'dec1', read: tutor.questionsPerUser },
+      { id: 'tutor-turns-per-conversation', label: 'Turns per conversation', explain: 'Average number of questions in one conversation with the tutor, over the 7 days to Friday.', format: 'dec1', read: tutor.turnsPerConversation },
     ],
   },
   {
-    id: 'teacher-bot', name: 'Teaching Assistant Bot',
+    id: 'teacher-bot', name: 'Teaching Assistant',
     blurb: 'An AI assistant that helps teachers plan and run their lessons.',
     metrics: [
-      { id: 'ta-active-teachers', label: 'Active teachers', explain: 'Different teachers who used the assistant in the 7 days to Friday.', format: 'int', read: (d) => promAt(PROM, Q.taActiveTeachers, d) },
+      { id: 'ta-active-teachers', label: 'Active teachers', explain: 'Different teachers who asked the assistant at least one question in the 7 days to Friday.', format: 'int', read: assistant.activeUsers },
+      { id: 'ta-questions-per-teacher', label: 'Questions per teacher', explain: 'Questions asked in the 7 days to Friday, divided by the teachers who asked them.', format: 'dec1', read: assistant.questionsPerUser },
+      { id: 'ta-turns-per-conversation', label: 'Turns per conversation', explain: 'Average number of questions in one conversation with the assistant, over the 7 days to Friday.', format: 'dec1', read: assistant.turnsPerConversation },
     ],
   },
 ];
