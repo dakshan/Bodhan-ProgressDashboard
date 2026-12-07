@@ -35,9 +35,13 @@ body { font: 400 15px/1.55 var(--font); color: var(--ink); background: var(--pag
 
 /* header */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.wordmark { font-size: 24px; font-weight: 400; letter-spacing: -0.03em; color: var(--heading); line-height: 1.1; }
-.wordmark .ai { color: var(--primary); font-weight: 300; margin-left: 2px; }
-.wordmark .dot { color: var(--brand); }
+/* Wordmark as on bodhan.ai: icon, "Bodhan" in ink, then "." and "AI" (extra light) in Bodhan orange */
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.brand-icon { height: 40px; width: auto; }
+@media (prefers-color-scheme: dark) { .brand-icon { filter: invert(1) hue-rotate(180deg); } }
+.wordmark { font-size: 24px; font-weight: 400; letter-spacing: -0.025em; color: var(--heading); line-height: 1; white-space: nowrap; }
+.wordmark .dot, .wordmark .ai { color: var(--brand); }
+.wordmark .ai { font-weight: 300; }
 .status { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
   background: var(--surface); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(15, 23, 42, .05); color: var(--ink-2); }
