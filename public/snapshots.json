@@ -1,5 +1,48 @@
 {
- "metrics": {},
+ "metrics": {
+  "tutor-active-students": [
+   {
+    "date": "2026-11-20",
+    "value": 282
+   },
+   {
+    "date": "2026-11-27",
+    "value": 426
+   },
+   {
+    "date": "2026-12-04",
+    "value": 459
+   }
+  ],
+  "tutor-questions-per-student": [
+   {
+    "date": "2026-11-20",
+    "value": 7.556737588652482
+   },
+   {
+    "date": "2026-11-27",
+    "value": 5.913145539906103
+   },
+   {
+    "date": "2026-12-04",
+    "value": 4.494553376906318
+   }
+  ],
+  "tutor-turns-per-conversation": [
+   {
+    "date": "2026-11-20",
+    "value": 4.059047619047619
+   },
+   {
+    "date": "2026-11-27",
+    "value": 3.5832147937411096
+   },
+   {
+    "date": "2026-12-04",
+    "value": 2.934566145092461
+   }
+  ]
+ },
  "programmes": [
   {
    "id": "ai-literacy",
@@ -22,37 +65,52 @@
     {
      "id": "tutor-active-students",
      "label": "Active students",
-     "explain": "Different students who used the tutor in the 7 days to Friday.",
+     "explain": "Different students who asked the tutor at least one question in the 7 days to Friday.",
      "format": "int"
     },
     {
      "id": "tutor-questions-per-student",
      "label": "Questions per student",
-     "explain": "Average number of questions each active student asked in the week.",
+     "explain": "Questions asked in the 7 days to Friday, divided by the students who asked them.",
      "format": "dec1"
     },
     {
      "id": "tutor-turns-per-conversation",
      "label": "Turns per conversation",
-     "explain": "Average back-and-forth exchanges in one conversation with the tutor.",
+     "explain": "Average number of questions in one conversation with the tutor, over the 7 days to Friday.",
      "format": "dec1"
     }
    ]
   },
   {
    "id": "teacher-bot",
-   "name": "Teaching Assistant Bot",
+   "name": "Teaching Assistant",
    "blurb": "An AI assistant that helps teachers plan and run their lessons.",
    "metrics": [
     {
      "id": "ta-active-teachers",
      "label": "Active teachers",
-     "explain": "Different teachers who used the assistant in the 7 days to Friday.",
-     "format": "int"
+     "explain": "Different teachers who asked the assistant at least one question in the 7 days to Friday.",
+     "format": "int",
+     "comingSoon": true
+    },
+    {
+     "id": "ta-questions-per-teacher",
+     "label": "Questions per teacher",
+     "explain": "Questions asked in the 7 days to Friday, divided by the teachers who asked them.",
+     "format": "dec1",
+     "comingSoon": true
+    },
+    {
+     "id": "ta-turns-per-conversation",
+     "label": "Turns per conversation",
+     "explain": "Average number of questions in one conversation with the assistant, over the 7 days to Friday.",
+     "format": "dec1",
+     "comingSoon": true
     }
    ]
   }
  ],
- "updated": "2026-12-07T11:44:36.275Z",
+ "updated": "2026-12-07T12:45:58.994Z",
  "latestFriday": "2026-12-04"
 }
