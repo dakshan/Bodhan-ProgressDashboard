@@ -19,7 +19,6 @@ jobs:
       - name: Take snapshot
         env:
           GRAFANA_TOKEN: ${{ secrets.GRAFANA_TOKEN }}
-          GRAFANA_PROM_UID: ${{ vars.GRAFANA_PROM_UID }}
         run: node scripts/snapshot.mjs --backfill "${{ inputs.backfill || 0 }}"
         continue-on-error: true
         id: snap
