@@ -13,14 +13,14 @@ const assistant = botMetrics('{service_name="vihaan-agent", deployment_environme
 
 export const programmes = [
   {
-    id: 'ai-literacy', name: 'AI Literacy for Teachers',
+    id: 'ai-literacy', name: 'AI Literacy for Teachers', icon: 'cap',
     blurb: 'A free course that trains school teachers to use AI in their teaching.',
     metrics: [
-      { id: 'certified-teachers', label: 'Teachers certified', explain: 'Teachers who have completed the course and received a certificate, since the start.', format: 'int', read: certifiedTeachers },
+      { id: 'certified-teachers', label: 'Teachers certified', explain: 'Teachers who have completed the course and received a certificate, since the start.', format: 'int', read: certifiedTeachers, hero: true, goal: 1000000, goalLabel: '10 lakh teachers by December 2027' },
     ],
   },
   {
-    id: 'tutor-bot', name: 'Student Tutor Bot',
+    id: 'tutor-bot', name: 'Student Tutor Bot', icon: 'chat',
     blurb: 'An AI tutor students can ask questions while they study.',
     metrics: [
       { id: 'tutor-active-students', label: 'Active students', explain: 'Different students who asked the tutor at least one question in the 7 days to Friday.', format: 'int', read: tutor.activeUsers },
@@ -29,7 +29,7 @@ export const programmes = [
     ],
   },
   {
-    id: 'teacher-bot', name: 'Teaching Assistant',
+    id: 'teacher-bot', name: 'Teaching Assistant', icon: 'spark',
     blurb: 'An AI assistant that helps teachers plan and run their lessons.',
     metrics: [
       { id: 'ta-active-teachers', label: 'Active teachers', explain: 'Different teachers who asked the assistant at least one question in the 7 days to Friday.', format: 'int', comingSoon: true },
