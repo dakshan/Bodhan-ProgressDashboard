@@ -19,9 +19,12 @@ async function instant(path, expr, date) {
   return r ? Number(r.value[1]) : null;
 }
 
-const each = (fn) => async (dates) => {
+// Loki keeps 31 days: a 7-day window that starts before that would be only partly counted, so those Fridays are skipped.
+const LOKI_DAYS = 31;
+const each = (fn, keepDays = Infinity) => async (dates) => {
   const out = [];
   for (const date of dates) {
+    if ((Date.now() / 1000 - endOf(date)) / 86400 + 7 > keepDays - 0.5) { out.push({ date, value: null }); continue; }
     try { out.push({ date, value: await fn(date) }); }
     catch (e) { console.warn(`  skipped ${date}: ${e.message.slice(0, 160)}`); out.push({ date, value: null }); }
   }
@@ -29,13 +32,14 @@ const each = (fn) => async (dates) => {
   return out;
 };
 
-export const lokiAt = (expr) => each((d) => instant(`/api/datasources/proxy/uid/${LOKI}/loki/api/v1/query`, expr, d));
+export const lokiAt = (expr) => each((d) => instant(`/api/datasources/proxy/uid/${LOKI}/loki/api/v1/query`, expr, d), LOKI_DAYS);
 export const promAt = (expr) => each((d) => instant(`/api/datasources/proxy/uid/${PROM}/api/v1/query`, expr, d));
 
 // The bots' adoption numbers, built the same way as the dashboard panels, over the 7 days to each Friday.
-//   stream  the log stream selector and filters that pick real turns (one turn_record line per question)
-export function botMetrics(stream, w = '7d') {
-  const turns = `${stream} |= "turn_record" | json | evt="turn_record"`;
+//   stream  the log stream selector (and filters on its labels)
+//   after   filters on the parsed turn record, e.g. to leave out test sessions
+export function botMetrics(stream, after = '', w = '7d') {
+  const turns = `${stream} |= "turn_record" | json | evt="turn_record"${after ? ' | ' + after : ''}`;
   const questions = `sum(count_over_time(${turns} [${w}]))`;
   const users = `count(sum by (user_id)(count_over_time(${turns} | user_id != "" [${w}])))`;
   const conversations = `count(sum by (conversation_id)(count_over_time(${turns} | conversation_id != "" [${w}])))`;

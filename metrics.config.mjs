@@ -6,7 +6,7 @@ import { botMetrics } from './sources/grafana.mjs';
 // Same filters as the Grafana dashboards (tutorbot-product-overview and ta-exec-overview), production only.
 const tutor = botMetrics('{service_name="tutorbot-agent", deployment_environment="prod"}');
 const NOT_TEST = 'session_kind!~"dev-client|probe|demo-room.*|tutor_probe.*" | room!~"dev-client|probe|demo-room.*|tutor_probe.*"';
-const assistant = botMetrics(`{service_name="teachers-assistant-agent"} | deploy_env="prod" | ${NOT_TEST}`);
+const assistant = botMetrics('{service_name="teachers-assistant-agent"} | deploy_env="prod"', NOT_TEST);
 
 export const programmes = [
   {
