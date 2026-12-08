@@ -76,7 +76,7 @@
     if (!linked.length) return null;
     return $('div', { class: `mpills${compact ? ' compact' : ''}`, 'aria-label': 'Milestones feeding this goal' },
       linked.map((i) => $('span', { class: 'mpill', title: `${i.name}, due ${i.dueLabel}: ${i.milestone}` },
-        [$('span', { class: 'mpill-name', text: i.short || i.name }), $('span', { class: 'mpill-due', text: i.dueLabel })])));
+        $('span', { class: 'mpill-name', text: i.short || i.name }))));
   }
 
   function timeline() {

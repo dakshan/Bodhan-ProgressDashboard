@@ -234,9 +234,8 @@ footer p { margin: 4px 0; }
 .dtitle-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
 .mpills { display: flex; flex-wrap: wrap; gap: 6px; }
 .mpills.compact { margin-top: 14px; }
-.mpill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 4px 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--primary-strong); background: var(--primary-soft); border: 1px solid var(--primary-ring); white-space: nowrap; cursor: default; }
-.mpill-due { font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 999px; background: var(--surface); color: var(--muted); }
-.mpills.compact .mpill { font-size: 11px; padding: 3px 3px 3px 8px; }
+.mpill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--primary-strong); background: var(--primary-soft); border: 1px solid var(--primary-ring); white-space: nowrap; cursor: default; }
+.mpills.compact .mpill { font-size: 11px; padding: 3px 8px; }
 @media (max-width: 1000px) { .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two-col { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
   .goal-grid { grid-template-columns: 1fr; }
