@@ -52,7 +52,7 @@
     } else if (latestLine[g.id]) {
       card.append($('div', { class: 'goal-progress' }, latestLine[g.id].map((t) => $('div', { class: 'goal-sub strong', text: t }))));
     }
-    card.append($('div', { class: 'goal-links', text: `${linked.length} milestone${linked.length === 1 ? '' : 's'} feed this goal` }));
+    card.append(pills(linked, true));
     goalGrid.append(card);
   }
   root.append(section('2027 goals', 'Where each goal stands', 'The four targets we have committed to, with live progress where it is measured.', goalGrid));
@@ -64,9 +64,19 @@
   // ---------- 3. one section per goal ----------
   for (const g of d.goals || []) root.append(goalSection(g));
 
-  function section(eyebrow, title, lead, kids, id) {
+  function section(eyebrow, title, lead, kids, id, beside) {
     return $('section', Object.assign({ class: 'dsection' }, id ? { id } : {}), [
-      $('div', { class: 'eyebrow', text: eyebrow }), $('h2', { class: 'dtitle', text: title }), lead ? $('p', { class: 'dlead', text: lead }) : null, ...[].concat(kids)]);
+      $('div', { class: 'eyebrow', text: eyebrow }),
+      $('div', { class: 'dtitle-row' }, [$('h2', { class: 'dtitle', text: title }), beside || null]),
+      lead ? $('p', { class: 'dlead', text: lead }) : null, ...[].concat(kids)]);
+  }
+
+  // Compact "fed by" pills: one per initiative milestone, full milestone on hover.
+  function pills(linked, compact) {
+    if (!linked.length) return null;
+    return $('div', { class: `mpills${compact ? ' compact' : ''}`, 'aria-label': 'Milestones feeding this goal' },
+      linked.map((i) => $('span', { class: 'mpill', title: `${i.name}, due ${i.dueLabel}: ${i.milestone}` },
+        [$('span', { class: 'mpill-name', text: i.short || i.name }), $('span', { class: 'mpill-due', text: i.dueLabel })])));
   }
 
   function timeline() {
@@ -107,10 +117,8 @@
     if (g.id === 'states' && (d.states || []).length) kids.push(statePipeline(d.states));
     if (g.id === 'tutor') kids.push(tutor());
     if (g.id === 'fln') kids.push($('div', { class: 'card empty-card' }, [$('strong', { text: 'No FLN programme update this week' }),
-      $('p', { text: 'The FLN goal is supported by the shared platform (DPI) and research milestones below.' })]));
-    if (linked.length) kids.push($('div', { class: 'feeds' }, [$('div', { class: 'feeds-title', text: 'Milestones feeding this goal' }),
-      $('div', { class: 'feed-list' }, linked.map((i) => $('div', { class: 'feed' }, [$('span', { class: 'due', text: i.dueLabel }), $('strong', { text: i.name }), $('span', { text: i.milestone })])))]));
-    return section(`Goal · ${g.value} ${g.label.toLowerCase()}`, sectionTitle(g), g.detail, kids, `goal-${g.id}`);
+      $('p', { text: 'The FLN goal is supported by the shared platform (DPI) and research milestones shown beside the heading.' })]));
+    return section(`Goal · ${g.value} ${g.label.toLowerCase()}`, sectionTitle(g), g.detail, kids, `goal-${g.id}`, pills(linked));
   }
   function sectionTitle(g) {
     return { teachers: 'AI Literacy for Teachers', tutor: 'Tutor Bot and Bodhan Classrooms', fln: 'Foundational Literacy & Numeracy', states: 'State partnerships' }[g.id] || g.label;
