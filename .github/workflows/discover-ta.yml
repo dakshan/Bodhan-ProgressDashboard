@@ -1,0 +1,15 @@
+name: Discover teacher bot queries (temporary)
+on:
+  push:
+    branches: [claude/teacher-bot]
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/list-panels.mjs
+        env:
+          UIDS: ta-exec-overview
+          GRAFANA_TOKEN: ${{ secrets.GRAFANA_TOKEN }}
