@@ -133,23 +133,65 @@
    },
    {
     "date": "2026-11-06",
-    "value": 10207
+    "value": 10208
    },
    {
     "date": "2026-11-13",
-    "value": 11385
+    "value": 11383
    },
    {
     "date": "2026-11-20",
-    "value": 12691
+    "value": 12687
    },
    {
     "date": "2026-11-27",
-    "value": 14085
+    "value": 14072
    },
    {
     "date": "2026-12-04",
-    "value": 14702
+    "value": 15768
+   }
+  ],
+  "ta-active-teachers": [
+   {
+    "date": "2026-11-20",
+    "value": 449
+   },
+   {
+    "date": "2026-11-27",
+    "value": 385
+   },
+   {
+    "date": "2026-12-04",
+    "value": 271
+   }
+  ],
+  "ta-questions-per-teacher": [
+   {
+    "date": "2026-11-20",
+    "value": 7.674832962138084
+   },
+   {
+    "date": "2026-11-27",
+    "value": 4.6571428571428575
+   },
+   {
+    "date": "2026-12-04",
+    "value": 4.638376383763838
+   }
+  ],
+  "ta-turns-per-conversation": [
+   {
+    "date": "2026-11-20",
+    "value": 1.8368869936034116
+   },
+   {
+    "date": "2026-11-27",
+    "value": 2.0444697833523375
+   },
+   {
+    "date": "2026-12-04",
+    "value": 2.123310810810811
    }
   ]
  },
@@ -207,26 +249,23 @@
      "id": "ta-active-teachers",
      "label": "Active teachers",
      "explain": "Different teachers who asked the assistant at least one question in the 7 days to Friday.",
-     "format": "int",
-     "comingSoon": true
+     "format": "int"
     },
     {
      "id": "ta-questions-per-teacher",
      "label": "Questions per teacher",
      "explain": "Questions asked in the 7 days to Friday, divided by the teachers who asked them.",
-     "format": "dec1",
-     "comingSoon": true
+     "format": "dec1"
     },
     {
      "id": "ta-turns-per-conversation",
      "label": "Turns per conversation",
      "explain": "Average number of questions in one conversation with the assistant, over the 7 days to Friday.",
-     "format": "dec1",
-     "comingSoon": true
+     "format": "dec1"
     }
    ]
   }
  ],
- "updated": "2026-12-07T13:09:48.030Z",
+ "updated": "2026-12-09T03:25:11.280Z",
  "latestFriday": "2026-12-04"
 }
