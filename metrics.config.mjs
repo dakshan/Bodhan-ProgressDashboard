@@ -6,10 +6,8 @@ import { botMetrics } from './sources/grafana.mjs';
 // Same filters as the Grafana dashboards (tutorbot-product-overview and ta-exec-overview), production only.
 const tutor = botMetrics('{service_name="tutorbot-agent", deployment_environment="prod"}');
 const NOT_TEST = 'session_kind!~"dev-client|probe|demo-room.*|tutor_probe.*" | room!~"dev-client|probe|demo-room.*|tutor_probe.*"';
-// The assistant now logs as service "vihaan-agent". The Grafana dashboard ta-exec-overview still asks for
-// "teachers-assistant-agent", which has sent no logs in the last 30 days (checked 2026-12-07).
-// Shown as "Coming soon" for now (Aravind, 2026-12-07). To switch on, give each metric below `read: assistant.<name>`.
-const assistant = botMetrics('{service_name="vihaan-agent", deployment_environment="prod"}', NOT_TEST);
+// Same stream and filters as the updated ta-exec-overview dashboard (both service names), production only.
+const assistant = botMetrics('{service_name=~"teachers-assistant-agent|vihaan-agent"} | deploy_env="prod"', NOT_TEST);
 
 export const programmes = [
   {
@@ -32,9 +30,9 @@ export const programmes = [
     id: 'teacher-bot', name: 'Teaching Assistant', icon: 'spark',
     blurb: 'An AI assistant that helps teachers plan and run their lessons.',
     metrics: [
-      { id: 'ta-active-teachers', label: 'Active teachers', explain: 'Different teachers who asked the assistant at least one question in the 7 days to Friday.', format: 'int', comingSoon: true },
-      { id: 'ta-questions-per-teacher', label: 'Questions per teacher', explain: 'Questions asked in the 7 days to Friday, divided by the teachers who asked them.', format: 'dec1', comingSoon: true },
-      { id: 'ta-turns-per-conversation', label: 'Turns per conversation', explain: 'Average number of questions in one conversation with the assistant, over the 7 days to Friday.', format: 'dec1', comingSoon: true },
+      { id: 'ta-active-teachers', label: 'Active teachers', explain: 'Different teachers who asked the assistant at least one question in the 7 days to Friday.', format: 'int', read: assistant.activeUsers },
+      { id: 'ta-questions-per-teacher', label: 'Questions per teacher', explain: 'Questions asked in the 7 days to Friday, divided by the teachers who asked them.', format: 'dec1', read: assistant.questionsPerUser },
+      { id: 'ta-turns-per-conversation', label: 'Turns per conversation', explain: 'Average number of questions in one conversation with the assistant, over the 7 days to Friday.', format: 'dec1', read: assistant.turnsPerConversation },
     ],
   },
 ];
