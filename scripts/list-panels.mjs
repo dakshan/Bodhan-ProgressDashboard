@@ -4,7 +4,7 @@ const BASE = process.env.GRAFANA_URL || 'https://observe.tutorbot.bodhan.ai';
 const H = { Authorization: `Bearer ${process.env.GRAFANA_TOKEN}` };
 const get = async (p) => { const r = await fetch(BASE + p, { headers: H }); const t = await r.text(); if (!r.ok) throw new Error(`${p} ${r.status} ${t.slice(0, 200)}`); return JSON.parse(t); };
 
-for (const uid of ['tutorbot-product-overview', 'ta-exec-overview']) {
+for (const uid of (process.env.UIDS || 'tutorbot-product-overview,ta-exec-overview').split(',')) {
   const { dashboard: d } = await get(`/api/dashboards/uid/${uid}`);
   console.log(`\n=== ${d.title} (${uid})`);
   for (const v of d.templating?.list || []) console.log(`var ${v.name} type=${v.type} query=${JSON.stringify(v.query)} current=${JSON.stringify(v.current?.value)}`);
