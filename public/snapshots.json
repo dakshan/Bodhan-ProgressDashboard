@@ -117,39 +117,39 @@
    },
    {
     "date": "2026-10-09",
-    "value": 1465
+    "value": 1470
    },
    {
     "date": "2026-10-16",
-    "value": 4439
+    "value": 4435
    },
    {
     "date": "2026-10-23",
-    "value": 7172
+    "value": 7166
    },
    {
     "date": "2026-10-30",
-    "value": 9175
+    "value": 9169
    },
    {
     "date": "2026-11-06",
-    "value": 10208
+    "value": 10202
    },
    {
     "date": "2026-11-13",
-    "value": 11383
+    "value": 11392
    },
    {
     "date": "2026-11-20",
-    "value": 12687
+    "value": 12683
    },
    {
     "date": "2026-11-27",
-    "value": 14072
+    "value": 14063
    },
    {
     "date": "2026-12-04",
-    "value": 15768
+    "value": 15790
    }
   ],
   "ta-active-teachers": [
@@ -192,6 +192,168 @@
    {
     "date": "2026-12-04",
     "value": 2.123310810810811
+   }
+  ],
+  "hf-downloads-all": [
+   {
+    "date": "2026-09-11",
+    "value": 3542
+   },
+   {
+    "date": "2026-09-18",
+    "value": 6188
+   },
+   {
+    "date": "2026-09-25",
+    "value": 9806
+   },
+   {
+    "date": "2026-10-02",
+    "value": 13616
+   },
+   {
+    "date": "2026-10-09",
+    "value": 16182
+   },
+   {
+    "date": "2026-10-16",
+    "value": 19787
+   },
+   {
+    "date": "2026-10-23",
+    "value": 22425
+   },
+   {
+    "date": "2026-10-30",
+    "value": 27898
+   },
+   {
+    "date": "2026-11-06",
+    "value": 36138
+   },
+   {
+    "date": "2026-11-13",
+    "value": 39559
+   },
+   {
+    "date": "2026-11-20",
+    "value": 43704
+   },
+   {
+    "date": "2026-11-27",
+    "value": 48245
+   },
+   {
+    "date": "2026-12-04",
+    "value": 52906
+   }
+  ],
+  "hf-downloads-30d": [
+   {
+    "date": "2026-09-11",
+    "value": 3398
+   },
+   {
+    "date": "2026-09-18",
+    "value": 6028
+   },
+   {
+    "date": "2026-09-25",
+    "value": 9585
+   },
+   {
+    "date": "2026-10-02",
+    "value": 13282
+   },
+   {
+    "date": "2026-10-09",
+    "value": 13289
+   },
+   {
+    "date": "2026-10-16",
+    "value": 14260
+   },
+   {
+    "date": "2026-10-23",
+    "value": 14151
+   },
+   {
+    "date": "2026-10-30",
+    "value": 15454
+   },
+   {
+    "date": "2026-11-06",
+    "value": 20241
+   },
+   {
+    "date": "2026-11-13",
+    "value": 20561
+   },
+   {
+    "date": "2026-11-20",
+    "value": 21117
+   },
+   {
+    "date": "2026-11-27",
+    "value": 21153
+   },
+   {
+    "date": "2026-12-04",
+    "value": 18167
+   }
+  ],
+  "hf-likes": [
+   {
+    "date": "2026-09-11",
+    "value": 90
+   },
+   {
+    "date": "2026-09-18",
+    "value": 119
+   },
+   {
+    "date": "2026-09-25",
+    "value": 138
+   },
+   {
+    "date": "2026-10-02",
+    "value": 152
+   },
+   {
+    "date": "2026-10-09",
+    "value": 176
+   },
+   {
+    "date": "2026-10-16",
+    "value": 192
+   },
+   {
+    "date": "2026-10-23",
+    "value": 217
+   },
+   {
+    "date": "2026-10-30",
+    "value": 242
+   },
+   {
+    "date": "2026-11-06",
+    "value": 256
+   },
+   {
+    "date": "2026-11-13",
+    "value": 269
+   },
+   {
+    "date": "2026-11-20",
+    "value": 295
+   },
+   {
+    "date": "2026-11-27",
+    "value": 322
+   },
+   {
+    "date": "2026-12-04",
+    "value": 344
    }
   ]
  },
@@ -264,8 +426,87 @@
      "format": "dec1"
     }
    ]
+  },
+  {
+   "id": "open-models",
+   "name": "Open AI models on Hugging Face",
+   "icon": "cube",
+   "blurb": "Speech, translation and reading models for Indian languages that anyone can download and build on.",
+   "metrics": [
+    {
+     "id": "hf-downloads-all",
+     "label": "Downloads since launch",
+     "explain": "Total downloads of all our public models on Hugging Face, since each was published.",
+     "format": "int"
+    },
+    {
+     "id": "hf-downloads-30d",
+     "label": "Downloads in the last 30 days",
+     "explain": "Downloads of all our public models in the 30 days to Friday: how much they are used right now.",
+     "format": "int"
+    },
+    {
+     "id": "hf-likes",
+     "label": "Likes",
+     "explain": "Likes our models have received from people on Hugging Face, in total.",
+     "format": "int"
+    }
+   ]
   }
  ],
- "updated": "2026-12-09T03:25:11.280Z",
- "latestFriday": "2026-12-04"
+ "updated": "2026-12-10T09:54:13.442Z",
+ "latestFriday": "2026-12-04",
+ "details": {
+  "open-models": {
+   "asOf": "2026-12-09",
+   "link": "https://huggingface.co/spaces/tardellirs/model-pulse?author=bodhan-ai",
+   "models": [
+    {
+     "id": "bodhan-ai/indic-transcribe-core",
+     "name": "indic-transcribe-core",
+     "url": "https://huggingface.co/bodhan-ai/indic-transcribe-core",
+     "task": "Speech to text",
+     "downloads30d": 8246,
+     "downloadsAllTime": 17032,
+     "likes": 97
+    },
+    {
+     "id": "bodhan-ai/indic-transcribe-flex",
+     "name": "indic-transcribe-flex",
+     "url": "https://huggingface.co/bodhan-ai/indic-transcribe-flex",
+     "task": "Speech to text",
+     "downloads30d": 6684,
+     "downloadsAllTime": 18772,
+     "likes": 61
+    },
+    {
+     "id": "bodhan-ai/indic-speak",
+     "name": "indic-speak",
+     "url": "https://huggingface.co/bodhan-ai/indic-speak",
+     "task": "Text to speech",
+     "downloads30d": 2588,
+     "downloadsAllTime": 12634,
+     "likes": 92
+    },
+    {
+     "id": "bodhan-ai/indic-ocr",
+     "name": "indic-ocr",
+     "url": "https://huggingface.co/bodhan-ai/indic-ocr",
+     "task": "Reading text in images (OCR)",
+     "downloads30d": 1508,
+     "downloadsAllTime": 4498,
+     "likes": 90
+    },
+    {
+     "id": "bodhan-ai/indic-translate",
+     "name": "indic-translate",
+     "url": "https://huggingface.co/bodhan-ai/indic-translate",
+     "task": "Translation",
+     "downloads30d": 1082,
+     "downloadsAllTime": 4785,
+     "likes": 24
+    }
+   ]
+  }
+ }
 }
