@@ -15,6 +15,7 @@
   const ICONS = {
     cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>',
     chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',
+    cube: '<path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/>',
     spark: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   };
   const icon = (name) => {
@@ -38,6 +39,23 @@
         $('div', {}, [$('h2', { text: p.name }), $('p', { class: 'blurb', text: p.blurb })])]),
       grid]));
     for (const m of p.metrics) grid.append(card(m, data.metrics[m.id] || []));
+    const extra = (data.details || {})[p.id];
+    if (extra && (extra.models || []).length) root.lastChild.append(modelTable(extra));
+  }
+
+  // The programme's public models, latest figures, busiest first.
+  function modelTable(x) {
+    const num = (v) => v == null ? '–' : Math.round(v).toLocaleString('en-IN');
+    const rows = x.models.map((m) => $('tr', {}, [
+      $('td', {}, [$('a', { href: m.url, target: '_blank', rel: 'noopener', text: m.name }), $('div', { class: 'mt-task', text: m.task })]),
+      $('td', { class: 'num', text: num(m.downloads30d) }), $('td', { class: 'num', text: num(m.downloadsAllTime) }), $('td', { class: 'num', text: num(m.likes) })]));
+    return $('div', { class: 'card model-card' }, [
+      $('div', { class: 'model-head' }, [$('h3', { text: `Our ${x.models.length} models` }),
+        $('a', { href: x.link, target: '_blank', rel: 'noopener', class: 'model-link', text: 'Full history on Model Pulse ↗' })]),
+      $('div', { class: 'mscroll' }, $('table', { class: 'model-table' }, [
+        $('thead', {}, $('tr', {}, [$('th', { text: 'Model' }), $('th', { class: 'num', text: 'Last 30 days' }), $('th', { class: 'num', text: 'All time' }), $('th', { class: 'num', text: 'Likes' })])),
+        $('tbody', {}, rows)])),
+      x.asOf ? $('p', { class: 'model-note', text: `Downloads as recorded on ${day(x.asOf)}.` }) : null]);
   }
 
   function card(m, all) {

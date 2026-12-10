@@ -243,3 +243,18 @@ footer p { margin: 4px 0; }
   .tl-card { padding: 24px 16px; overflow-x: auto; } .tl-track { min-width: 640px; }
   .tabs { order: 3; width: 100%; justify-content: center; }
 }
+
+/* ---------- open models list ---------- */
+.model-card { margin-top: 18px; padding: 22px 24px; }
+.model-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.model-head h3 { margin: 0; font-size: 15px; font-weight: 500; color: var(--heading); }
+.model-link { font-size: 13px; font-weight: 500; color: var(--primary-strong); text-decoration: none; }
+.model-link:hover, .model-table a:hover { text-decoration: underline; }
+.model-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.model-table th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.model-table td { padding: 10px; border-bottom: 1px solid var(--border); color: var(--ink-2); vertical-align: top; }
+.model-table tr:last-child td { border-bottom: 0; }
+.model-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.model-table a { color: var(--heading); font-weight: 500; text-decoration: none; }
+.mt-task { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.model-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
