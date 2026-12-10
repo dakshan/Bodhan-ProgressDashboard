@@ -1,0 +1,20 @@
+name: Discover Hugging Face data (temporary)
+on:
+  push:
+    branches: [claude/hf-status]
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -x
+          curl -s https://huggingface.co/api/spaces/tardellirs/model-pulse | head -c 3000; echo
+          for f in $(curl -s https://huggingface.co/api/spaces/tardellirs/model-pulse | python3 -c "import sys,json;print(' '.join(s['rfilename'] for s in json.load(sys.stdin).get('siblings',[])))"); do
+            case "$f" in *.py|*.md|*.txt|*.js|*.html|*.json) echo "===== $f"; curl -sL "https://huggingface.co/spaces/tardellirs/model-pulse/raw/main/$f" | head -c 20000; echo;; esac
+          done
+          echo "===== MODELS"
+          curl -s "https://huggingface.co/api/models?author=bodhan-ai&limit=100&expand[]=downloads&expand[]=likes&expand[]=downloadsAllTime&expand[]=createdAt&expand[]=lastModified&expand[]=pipeline_tag&expand[]=trendingScore"; echo
+          echo "===== DATASETS"
+          curl -s "https://huggingface.co/api/datasets?author=bodhan-ai&limit=100&expand[]=downloads&expand[]=likes&expand[]=downloadsAllTime&expand[]=createdAt"; echo
+          echo "===== SPACES"
+          curl -s "https://huggingface.co/api/spaces?author=bodhan-ai&limit=100&expand[]=likes&expand[]=createdAt"; echo
