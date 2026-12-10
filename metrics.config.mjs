@@ -2,6 +2,7 @@
 // Each `read(dates)` returns [{ date: 'YYYY-MM-DD', value: number|null }] for the Fridays asked for.
 import { certifiedTeachers } from './sources/supabase.mjs';
 import { botMetrics } from './sources/grafana.mjs';
+import * as hf from './sources/huggingface.mjs';
 
 // Same filters as the Grafana dashboards (tutorbot-product-overview and ta-exec-overview), production only.
 const tutor = botMetrics('{service_name="tutorbot-agent", deployment_environment="prod"}');
@@ -33,6 +34,16 @@ export const programmes = [
       { id: 'ta-active-teachers', label: 'Active teachers', explain: 'Different teachers who asked the assistant at least one question in the 7 days to Friday.', format: 'int', read: assistant.activeUsers },
       { id: 'ta-questions-per-teacher', label: 'Questions per teacher', explain: 'Questions asked in the 7 days to Friday, divided by the teachers who asked them.', format: 'dec1', read: assistant.questionsPerUser },
       { id: 'ta-turns-per-conversation', label: 'Turns per conversation', explain: 'Average number of questions in one conversation with the assistant, over the 7 days to Friday.', format: 'dec1', read: assistant.turnsPerConversation },
+    ],
+  },
+  {
+    id: 'open-models', name: 'Open AI models on Hugging Face', icon: 'cube',
+    blurb: 'Speech, translation and reading models for Indian languages that anyone can download and build on.',
+    details: hf.modelList,
+    metrics: [
+      { id: 'hf-downloads-all', label: 'Downloads since launch', explain: 'Total downloads of all our public models on Hugging Face, since each was published.', format: 'int', read: hf.downloadsAllTime },
+      { id: 'hf-downloads-30d', label: 'Downloads in the last 30 days', explain: 'Downloads of all our public models in the 30 days to Friday: how much they are used right now.', format: 'int', read: hf.downloads30d },
+      { id: 'hf-likes', label: 'Likes', explain: 'Likes our models have received from people on Hugging Face, in total.', format: 'int', read: hf.likes },
     ],
   },
 ];

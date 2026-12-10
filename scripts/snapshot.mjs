@@ -35,7 +35,13 @@ for (const p of programmes) for (const m of p.metrics) {
     console.log(`ok   ${m.id}: ${points.map((x) => x.value).join(', ')}`);
   } catch (e) { failed++; console.error(`FAIL ${m.id}: ${e.message}`); }
 }
-store.programmes = programmes.map(({ metrics, ...p }) => ({ ...p, metrics: metrics.map(({ read, ...m }) => m) }));
+// Programme extras shown beside the cards (e.g. the list of models); kept from last time if a read fails.
+store.details = store.details || {};
+for (const p of programmes) if (p.details && (!only || p.metrics.some((m) => m.id === only))) {
+  try { store.details[p.id] = await p.details(); console.log(`ok   ${p.id} details`); }
+  catch (e) { failed++; console.error(`FAIL ${p.id} details: ${e.message}`); }
+}
+store.programmes = programmes.map(({ metrics, details, ...p }) => ({ ...p, metrics: metrics.map(({ read, ...m }) => m) }));
 store.updated = new Date().toISOString();
 store.latestFriday = friday;
 if (!args.includes('--dry-run')) await writeFile(FILE, JSON.stringify(store, null, 1) + '\n');
