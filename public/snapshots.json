@@ -12,6 +12,10 @@
    {
     "date": "2026-12-04",
     "value": 459
+   },
+   {
+    "date": "2026-12-11",
+    "value": 1532
    }
   ],
   "tutor-questions-per-student": [
@@ -26,6 +30,10 @@
    {
     "date": "2026-12-04",
     "value": 4.494553376906318
+   },
+   {
+    "date": "2026-12-11",
+    "value": 5.535248041775457
    }
   ],
   "tutor-turns-per-conversation": [
@@ -40,6 +48,10 @@
    {
     "date": "2026-12-04",
     "value": 2.934566145092461
+   },
+   {
+    "date": "2026-12-11",
+    "value": 2.772147760706113
    }
   ],
   "certified-teachers": [
@@ -150,6 +162,10 @@
    {
     "date": "2026-12-04",
     "value": 15790
+   },
+   {
+    "date": "2026-12-11",
+    "value": 17402
    }
   ],
   "ta-active-teachers": [
@@ -164,6 +180,10 @@
    {
     "date": "2026-12-04",
     "value": 271
+   },
+   {
+    "date": "2026-12-11",
+    "value": 632
    }
   ],
   "ta-questions-per-teacher": [
@@ -178,6 +198,10 @@
    {
     "date": "2026-12-04",
     "value": 4.638376383763838
+   },
+   {
+    "date": "2026-12-11",
+    "value": 3.8591772151898733
    }
   ],
   "ta-turns-per-conversation": [
@@ -192,6 +216,10 @@
    {
     "date": "2026-12-04",
     "value": 2.123310810810811
+   },
+   {
+    "date": "2026-12-11",
+    "value": 1.8106904231625836
    }
   ],
   "hf-downloads-all": [
@@ -246,6 +274,10 @@
    {
     "date": "2026-12-04",
     "value": 52906
+   },
+   {
+    "date": "2026-12-11",
+    "value": 63809
    }
   ],
   "hf-downloads-30d": [
@@ -300,6 +332,10 @@
    {
     "date": "2026-12-04",
     "value": 18167
+   },
+   {
+    "date": "2026-12-11",
+    "value": 25090
    }
   ],
   "hf-likes": [
@@ -354,6 +390,10 @@
    {
     "date": "2026-12-04",
     "value": 344
+   },
+   {
+    "date": "2026-12-11",
+    "value": 371
    }
   ]
  },
@@ -454,11 +494,11 @@
    ]
   }
  ],
- "updated": "2026-12-10T09:54:13.442Z",
- "latestFriday": "2026-12-04",
+ "updated": "2026-12-12T06:42:24.228Z",
+ "latestFriday": "2026-12-11",
  "details": {
   "open-models": {
-   "asOf": "2026-12-09",
+   "asOf": "2026-12-11",
    "link": "https://huggingface.co/spaces/tardellirs/model-pulse?author=bodhan-ai",
    "models": [
     {
@@ -466,44 +506,44 @@
      "name": "indic-transcribe-core",
      "url": "https://huggingface.co/bodhan-ai/indic-transcribe-core",
      "task": "Speech to text",
-     "downloads30d": 8246,
-     "downloadsAllTime": 17032,
-     "likes": 97
+     "downloads30d": 12405,
+     "downloadsAllTime": 21598,
+     "likes": 98
     },
     {
      "id": "bodhan-ai/indic-transcribe-flex",
      "name": "indic-transcribe-flex",
      "url": "https://huggingface.co/bodhan-ai/indic-transcribe-flex",
      "task": "Speech to text",
-     "downloads30d": 6684,
-     "downloadsAllTime": 18772,
-     "likes": 61
+     "downloads30d": 6818,
+     "downloadsAllTime": 19363,
+     "likes": 62
     },
     {
      "id": "bodhan-ai/indic-speak",
      "name": "indic-speak",
      "url": "https://huggingface.co/bodhan-ai/indic-speak",
      "task": "Text to speech",
-     "downloads30d": 2588,
-     "downloadsAllTime": 12634,
-     "likes": 92
+     "downloads30d": 2751,
+     "downloadsAllTime": 12927,
+     "likes": 96
     },
     {
      "id": "bodhan-ai/indic-ocr",
      "name": "indic-ocr",
      "url": "https://huggingface.co/bodhan-ai/indic-ocr",
      "task": "Reading text in images (OCR)",
-     "downloads30d": 1508,
-     "downloadsAllTime": 4498,
-     "likes": 90
+     "downloads30d": 1560,
+     "downloadsAllTime": 4621,
+     "likes": 91
     },
     {
      "id": "bodhan-ai/indic-translate",
      "name": "indic-translate",
      "url": "https://huggingface.co/bodhan-ai/indic-translate",
      "task": "Translation",
-     "downloads30d": 1082,
-     "downloadsAllTime": 4785,
+     "downloads30d": 1556,
+     "downloadsAllTime": 5300,
      "likes": 24
     }
    ]
